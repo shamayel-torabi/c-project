@@ -1,33 +1,31 @@
-CXX	= D:\IoT\mingw64\bin\g++.exe
-CXXFLAGS = -std=c++23  -static-libgcc -static-libstdc++ 
+CXX	= E:\Source\c-project\mingw64\bin\g++.exe
+CXXFLAGS = -std=c++23 -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,--no-whole-archive
+
+SRCDIR = src
+INCL = 
+BUILD = build
 
 # Target executable
-TARGET = main
-
-# For deleting the target
-TARGET_DEL = main.exe
+TARGET = main.exe
 
 # Source files
-SRCS = main.cpp
-
-# Object files
-OBJS = $(SRCS:.cpp=.o)
+SRCS = $(wildcard $(SRCDIR)/*.cpp)
+VPATH = $(SRCDIR)
 
 # Default rule to build and run the executable
-all: $(TARGET) run
+all: $(TARGET)
 
 # Rule to link object files into the target executable
-$(TARGET): $(OBJS)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
-
-# Rule to compile .cpp files into .o files
-%.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+$(TARGET): $(SRCS)
+	$(CXX) $(CXXFLAGS) $(INCL) $^ -o $(BUILD)/$@
 
 # Rule to run the executable
 run: $(TARGET)
-	$(TARGET)
+	$(BUILD)/$(TARGET)
 
 # Clean rule to remove generated files
 clean:
-	del $(TARGET_DEL) $(OBJS)
+	del $(TARGET)
+
+test : $(SRCS)
+	@echo $(SRCS)
