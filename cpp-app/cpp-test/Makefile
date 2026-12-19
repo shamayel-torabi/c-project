@@ -1,5 +1,5 @@
 CXX	= E:\Source\c-project\mingw64\bin\g++.exe
-CXXFLAGS = -std=c++23 -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,--no-whole-archive
+CXXFLAGS = -std=c++23 -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lmcfgthread -Wl,--no-whole-archive
 
 SRCDIR = src
 INCL = 
@@ -25,7 +25,7 @@ run: $(TARGET)
 
 # Clean rule to remove generated files
 clean:
-	del $(TARGET)
+	del /q $(BUILD)
 
 test : $(SRCS)
 	@echo $(SRCS)
