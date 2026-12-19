@@ -1,5 +1,7 @@
 CXX	= E:\Source\c-project\mingw64\bin\g++.exe
-CXXFLAGS = -std=c++23 -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lmcfgthread -Wl,--no-whole-archive
+#CXXFLAGS = -std=c++23 -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lmcfgthread -Wl,--no-whole-archive
+CXXFLAGS = -std=c++23 -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,--no-whole-archive
+LDFLAGS = -lstdc++exp
 
 SRCDIR = src
 INCL = 
@@ -13,11 +15,11 @@ SRCS = $(wildcard $(SRCDIR)/*.cpp)
 VPATH = $(SRCDIR)
 
 # Default rule to build and run the executable
-all: $(TARGET)
+all: run
 
 # Rule to link object files into the target executable
 $(TARGET): $(SRCS)
-	$(CXX) $(CXXFLAGS) $(INCL) $^ -o $(BUILD)/$@
+	$(CXX) $(CXXFLAGS) $(INCL) $^ $(LDFLAGS) -o $(BUILD)/$@
 
 # Rule to run the executable
 run: $(TARGET)

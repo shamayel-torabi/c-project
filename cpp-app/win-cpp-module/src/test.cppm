@@ -41,8 +41,12 @@ export namespace sham {
             cout << "Error: " << result.error() << '\n';       
     }
 
-    // void print_test(void){
-    //     println("Test println");
-    // }
+    void print_test(void){
+        #ifdef __cpp_lib_print
+            print("print supported\n");
+        #else
+            cout << "Error:  print not supported" << '\n'; 
+        #endif        
+    }
 }
 

@@ -2,7 +2,8 @@
 
 int main(int argc, char *argv[])
 {
-    print_message();
-    test_expected();
+    sham::print_test();
+    sham::print_message();
+    sham::test_expected();
     return 0;
 }

@@ -1,6 +1,6 @@
-#include <iostream>
-
+#include <print>
 
 int main(){
-    std::cout << "Hello C++ std 23" << std::endl;
+    std::println("Hello C++ 23");
+    return 0;
 }

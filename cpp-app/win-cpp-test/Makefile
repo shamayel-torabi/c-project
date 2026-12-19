@@ -13,7 +13,7 @@ VPATH		:= $(SRCDIR)
 all : run
 
 $(EXEC) : $(SOURCES)
-	$(CXX) $(CXXFLAGS) $(INCL) $^ -o $(BUILD)/$@
+	$(CXX) $(CXXFLAGS) $(INCL) $^ $(LDFLAGS) -o $(BUILD)/$@
 
 run : $(EXEC)
 	$(BUILD)/$(EXEC)
