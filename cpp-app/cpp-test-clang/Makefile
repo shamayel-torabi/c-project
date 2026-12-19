@@ -1,0 +1,31 @@
+CXX	= E:\Source\c-project\mingw64\bin\clang.exe -x c++
+CXXFLAGS = -std=c++23
+
+SRCDIR = src
+INCL = 
+BUILD = build
+
+# Target executable
+TARGET = main.exe
+
+# Source files
+SRCS = $(wildcard $(SRCDIR)/*.cpp)
+VPATH = $(SRCDIR)
+
+# Default rule to build and run the executable
+all: $(TARGET)
+
+# Rule to link object files into the target executable
+$(TARGET): $(SRCS)
+	$(CXX) $(CXXFLAGS) $(INCL) $^ -o $(BUILD)/$@
+
+# Rule to run the executable
+run: $(TARGET)
+	$(BUILD)/$(TARGET)
+
+# Clean rule to remove generated files
+clean:
+	del /q $(BUILD)
+
+test : $(SRCS)
+	@echo $(SRCS)

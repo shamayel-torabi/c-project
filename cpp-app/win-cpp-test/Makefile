@@ -10,7 +10,7 @@ SOURCES  	:= $(wildcard $(SRCDIR)/*.cpp)
 #OBJECTS  	:= $(subst $(SRCDIR),$(BUILD),$(SOURCES:.cpp=.o))
 VPATH		:= $(SRCDIR)
 
-all : $(EXEC) run
+all : run
 
 $(EXEC) : $(SOURCES)
 	$(CXX) $(CXXFLAGS) $(INCL) $^ -o $(BUILD)/$@
