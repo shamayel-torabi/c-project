@@ -1,6 +1,11 @@
+module;
+#include <print>
+#include <iostream>
+#include <vector>
+#include <string>
+#include <expected>
 
 export module sham;
-import std;
 
 using namespace std;
 
