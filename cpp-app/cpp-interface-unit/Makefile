@@ -1,5 +1,4 @@
-CXX		 	:= D:\IoT\mingw64\bin\g++.exe
-#CXXFLAGS	:= -std=c++23 -fmodules -fsearch-include-path bits/std.cc
+CXX		 	:= D:\c-project\mingw64\bin\g++.exe
 CXXFLAGS	:= -std=c++23 -fmodules -fsearch-include-path bits/std.cc
 #LDFLAGS	:= -lstdc++exp -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,--no-whole-archive
 LDFLAGS		:= -lstdc++exp -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lmcfgthread -Wl,--no-whole-archive
@@ -18,7 +17,7 @@ createfolder:
 	if not exist $(BUILD) ( mkdir $(BUILD) )
 
 $(EXEC) : $(MODULES) $(SOURCES)
-	$(CXX) $(CXXFLAGS) $(INCL) $^ $(LDFLAGS) -o $(BUILD)/$@
+	$(CXX) $(CXXFLAGS) $^ $(LDFLAGS) -o $(BUILD)/$@
 
 run : $(EXEC)
 	$(BUILD)/$(EXEC)
