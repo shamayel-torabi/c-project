@@ -1,19 +1,26 @@
-CC 		:= E:\Source\CProject\gcc-16.2.0\bin\gcc
-CFLAGS 	:= -g -Wall
-EXEC 	:= main
-INCL 	:= include
-OBJDIR 	:= obj
-SRCDIR 	:= src
+CC		 	:= E:\Source\c-project\mingw64\bin\gcc.exe
+#CXXFLAGS	:= -std=c++23 -fmodules -fsearch-include-path bits/std.cc
+CFLAGS		:= 
+#LDFLAGS	:= -lstdc++exp -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,--no-whole-archive
+LDFLAGS		:=  -static-libgcc -lwinpthread -Wl,-Bstatic,--whole-archive -Wl,--no-whole-archive
+EXEC 		:= main.exe
+INCL 	 	:= -Iinclude
+SRCDIR 	 	:= src
+BUILD    	:= build
+SOURCES  	:= $(wildcard $(SRCDIR)/*.c)
+#OBJECTS  	:= $(subst $(SRCDIR),$(BUILD),$(SOURCES:.c=.o))
+VPATH		:= $(SRCDIR)
 
-$(OBJDIR)/%.o: $(SRCDIR)/%.c
-	$(CC) $(CFLAGS) -c $< -o $@  -I$(INCL)
+all : createfolder run
 
-$(EXEC): $(OBJDIR)/main.o $(OBJDIR)/test.o
-	$(CC) -o $@ $^ 
+createfolder:
+	if not exist $(BUILD) ( mkdir $(BUILD) )
 
-all : $(EXEC)
+$(EXEC) : $(SOURCES)
+	$(CC) $(CFLAGS) $(INCL) $^ $(LDFLAGS) -o $(BUILD)/$@
 
+run : $(EXEC)
+	$(BUILD)/$(EXEC)
 
 clean:
-	del $(EXEC).exe $(OBJDIR) 
-
+	rmdir /f $(BUILD)

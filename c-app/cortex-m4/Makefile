@@ -1,26 +1,26 @@
-CC 		:= E:\Source\CProject\arm-gnu-toolchain-16.2\bin\arm-none-eabi-gcc
-MACH    := cortex-m4
-CFLAGS 	:= -mcpu=$(MACH) -mthumb -O0 -Wall -c
-LDFLAGS := -nostdlib -T stm32_ls.ld
-EXEC 	:= main.elf
-INCL 	:= -Iinclude
-SRCDIR 	:= src
-BUILD   := build
-SOURCES := $(wildcard $(SRCDIR)/*.c)
-OBJECTS := $(subst $(SRCDIR),$(BUILD),$(SOURCES:.c=.o))
-VPATH   := $(SRCDIR)
+CC		 	:= E:\Source\c-project\mingw64\bin\gcc.exe
+#CXXFLAGS	:= -std=c++23 -fmodules -fsearch-include-path bits/std.cc
+CFLAGS		:= 
+#LDFLAGS	:= -lstdc++exp -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,--no-whole-archive
+LDFLAGS		:=  -static-libgcc -lwinpthread -Wl,-Bstatic,--whole-archive -Wl,--no-whole-archive
+EXEC 		:= main.exe
+INCL 	 	:= -Iinclude
+SRCDIR 	 	:= src
+BUILD    	:= build
+SOURCES  	:= $(wildcard $(SRCDIR)/*.c)
+#OBJECTS  	:= $(subst $(SRCDIR),$(BUILD),$(SOURCES:.c=.o))
+VPATH		:= $(SRCDIR)
 
-$(BUILD)/%.o:%.c
-	$(CC) $(CFLAGS) $(INCL) $< -o $@  
+all : createfolder run
 
-$(EXEC): $(OBJECTS)
-	$(CC) $(LDFLAGS) $^ -o $(BUILD)/$@
+createfolder:
+	if not exist $(BUILD) ( mkdir $(BUILD) )
 
-all : $(EXEC)
+$(EXEC) : $(SOURCES)
+	$(CC) $(CFLAGS) $(INCL) $^ $(LDFLAGS) -o $(BUILD)/$@
+
+run : $(EXEC)
+	$(BUILD)/$(EXEC)
 
 clean:
-	del /q $(BUILD)
-
-test:
-	echo $(OBJECTS)
-
+	rmdir /f $(BUILD)
