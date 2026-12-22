@@ -1,0 +1,9 @@
+{
+    "makefile.launchConfigurations": [
+        {
+            "cwd": "e:\\Source\\c-project\\project\\cpp-app\\win-cpp-test\\build",
+            "binaryPath": "e:\\Source\\c-project\\project\\cpp-app\\win-cpp-test\\build\\main.exe",
+            "binaryArgs": []
+        }
+    ]
+}

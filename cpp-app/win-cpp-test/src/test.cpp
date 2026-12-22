@@ -4,10 +4,8 @@
 #include <string>
 #include <expected>
 #include "test.h"
-
-#ifdef __cpp_lib_print
 #include <print>
-#endif
+
 
 using namespace std;
 

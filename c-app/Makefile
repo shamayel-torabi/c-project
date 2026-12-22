@@ -1,26 +1,24 @@
 CC		 	:= E:\Source\c-project\mingw64\bin\gcc.exe
-#CXXFLAGS	:= -std=c++23 -fmodules -fsearch-include-path bits/std.cc
-CFLAGS		:= 
-#LDFLAGS	:= -lstdc++exp -static-libgcc -static-libstdc++ -Wl,-Bstatic,--whole-archive -lwinpthread -Wl,--no-whole-archive
+CFLAGS		:= -std=c23
 LDFLAGS		:=  -static-libgcc -lwinpthread -Wl,-Bstatic,--whole-archive -Wl,--no-whole-archive
 EXEC 		:= main.exe
 INCL 	 	:= -Iinclude
-SRCDIR 	 	:= src
-BUILD    	:= build
-SOURCES  	:= $(wildcard $(SRCDIR)/*.c)
+SRC_DIR 	:= src
+BLD_DIR   	:= build
+SOURCES  	:= $(wildcard $(SRC_DIR)/*.c)
 #OBJECTS  	:= $(subst $(SRCDIR),$(BUILD),$(SOURCES:.c=.o))
-VPATH		:= $(SRCDIR)
+VPATH		:= $(SRC_DIR)
 
 all : createfolder run
 
 createfolder:
-	if not exist $(BUILD) ( mkdir $(BUILD) )
+	if not exist $(BLD_DIR) ( mkdir $(BLD_DIR) )
 
 $(EXEC) : $(SOURCES)
-	$(CC) $(CFLAGS) $(INCL) $^ $(LDFLAGS) -o $(BUILD)/$@
+	$(CC) $(CFLAGS) $(INCL) $^ $(LDFLAGS) -o $(BLD_DIR)/$@
 
 run : $(EXEC)
-	$(BUILD)/$(EXEC)
+	$(BLD_DIR)/$(EXEC)
 
 clean:
-	rmdir /f $(BUILD)
+	rmdir /s /q $(BLD_DIR)
